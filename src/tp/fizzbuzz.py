@@ -7,6 +7,16 @@ def _token(i: int) -> str:
         return "Buzz"
     return str(i)
 
-def affiche() -> str:
-    # Retourne la concaténation de 1 à 100 avec les règles Fizz/Buzz/FrisBee
-    return "".join(_token(i) for i in range(1, 101))
+def affiche(*args) -> str:
+    """
+    - affiche()         -> concatène 1..100
+    - affiche(n)        -> concatène 1..n
+    """
+    if len(args) == 0:
+        n1, n2 = 1, 100
+    elif len(args) == 1:
+        n1, n2 = 1, int(args[0])
+    else:
+        raise TypeError("affiche() prend 0 ou 1 argument")
+
+    return "".join(_token(i) for i in range(n1, n2 + 1))
